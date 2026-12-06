@@ -8,6 +8,14 @@
     [0, 4, 8], [2, 4, 6]
   ];
 
+  /* 統一比例的向量棋子（避免各系統字型大小與置中偏移） */
+  function createPieceSVG(sym) {
+    if (sym === 'X') {
+      return '<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M22 22L78 78M78 22L22 78" stroke="currentColor" stroke-width="13" stroke-linecap="round"/></svg>';
+    }
+    return '<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="13"/></svg>';
+  }
+
   /* 輕量音效（完全獨立，不干擾主程式） */
   const SFX = (() => {
     let ctx = null;
@@ -37,7 +45,6 @@
     };
   })();
 
-  /* 通用棋盤與重力邏輯（完全隔離） */
   function findWinLine(queue) {
     if (!queue || queue.length < 3) return null;
     const set = new Set(queue);
@@ -77,7 +84,6 @@
     const droppedSet = new Set();
 
     for (let col = 0; col < 3; col++) {
-      // 由底往上保留相對堆疊順序
       cols[col].sort((a, b) => b.rotR - a.rotR);
       cols[col].forEach((p, stackPos) => {
         const finalR = 2 - stackPos;
@@ -107,9 +113,7 @@
     if (quick) quick.classList.add('is-done');
   }
 
-  /* ===============================================================
-     首頁「開始遊戲」模式面板控制
-     =============================================================== */
+  /* 首頁「開始遊戲」模式面板 */
   function initPlaySheet() {
     const modal = document.getElementById('modal-play-modes');
     const openBtn = document.getElementById('btn-lobby-play');
@@ -127,9 +131,7 @@
     });
   }
 
-  /* ===============================================================
-     5 階段互動式新手教學引擎
-     =============================================================== */
+  /* 5 階段互動式新手教學引擎 */
   const Tutorial = (() => {
     const els = {
       modal: document.getElementById('modal-tutorial'),
@@ -150,20 +152,18 @@
       btnNext: document.getElementById('btn-tut-next')
     };
 
-    let stage = 0; // 0..4 對應第 1..5 階段
+    let stage = 0;
     let queues = { X: [], O: [] };
     let targetCell = null;
-    let targetRot = null;
     let winLine = null;
     let stageSolved = false;
     let animating = false;
     let aiTimer = null;
 
-    // 第 5 階段實戰狀態
     let turn = 'X';
     let cooldown = { X: 0, O: 0 };
     let matchOver = false;
-    let matchResult = null; // 'X' | 'O'
+    let matchResult = null;
 
     function clearTimers() {
       if (aiTimer) { clearTimeout(aiTimer); aiTimer = null; }
@@ -183,7 +183,7 @@
     }
 
     function renderBoard(opts = {}) {
-      const { vanishingIdx = null, droppedSet = null, placedIdx = null } = opts;
+      const { vanishingIdx = null, vanishingSym = 'X', droppedSet = null, placedIdx = null } = opts;
       const xMap = new Map(queues.X.map((idx, i) => [idx, i]));
       const oMap = new Map(queues.O.map((idx, i) => [idx, i]));
       const winSet = new Set(winLine || []);
@@ -208,14 +208,15 @@
           cell.classList.add(sym === 'X' ? 'has-x' : 'has-o');
           const mark = document.createElement('span');
           mark.className = 'tut-mark';
-          mark.textContent = sym === 'X' ? '✕' : '○';
+          mark.innerHTML = createPieceSVG(sym);
           if (placedIdx === i) mark.classList.add('anim-pop');
           if (droppedSet && droppedSet.has(i)) mark.classList.add('anim-drop');
           cell.appendChild(mark);
         } else if (vanishingIdx === i) {
+          cell.classList.add(vanishingSym === 'X' ? 'has-x' : 'has-o');
           const ghost = document.createElement('span');
           ghost.className = 'tut-mark anim-vanish';
-          ghost.textContent = '✕';
+          ghost.innerHTML = createPieceSVG(vanishingSym);
           cell.appendChild(ghost);
         }
 
@@ -301,7 +302,6 @@
       stageSolved = false;
       winLine = null;
       targetCell = null;
-      targetRot = null;
       matchOver = false;
       matchResult = null;
       setFeedback();
@@ -322,15 +322,14 @@
       } else if (stage === 1) {
         els.title.textContent = '第 2 步：最多三子、下四消一';
         els.desc.textContent = '每人最多留 3 顆棋。下第 4 顆時，標記「將消失」的最舊棋子會自動退場。';
-        queues = { X: [1, 4, 6], O: [0, 3] }; // 下在 2 → 1 消失 → 2-4-6 斜線勝
+        queues = { X: [1, 4, 6], O: [0, 3] };
         targetCell = 2;
         els.btnNext.textContent = '請先操作棋盤';
         els.btnNext.disabled = true;
       } else if (stage === 2) {
         els.title.textContent = '第 3 步：重力旋轉翻盤';
         els.desc.textContent = '按下「↻ 右轉」，整個棋盤順時針轉 90° 後所有棋子會往下墜落！';
-        queues = { X: [2, 4, 8], O: [3, 6] }; // 右轉後 X 壓成 6-7-8 底排勝
-        targetRot = 'cw';
+        queues = { X: [2, 4, 8], O: [3, 6] };
         els.btnNext.textContent = '請點擊「↻ 右轉」';
         els.btnNext.disabled = true;
       } else if (stage === 3) {
@@ -356,7 +355,6 @@
     function handleCellClick(idx) {
       if (animating) return;
 
-      // 第 1 階段：基本連線
       if (stage === 0 && idx === targetCell && !stageSolved) {
         queues.X.push(idx);
         winLine = [0, 4, 8];
@@ -369,7 +367,6 @@
         return;
       }
 
-      // 第 2 階段：下四消一
       if (stage === 1 && idx === targetCell && !stageSolved) {
         const vanished = queues.X.shift();
         queues.X.push(idx);
@@ -377,14 +374,13 @@
         stageSolved = true;
         SFX.vanish();
         setTimeout(() => SFX.win(), 120);
-        renderBoard({ vanishingIdx: vanished, placedIdx: idx });
+        renderBoard({ vanishingIdx: vanished, vanishingSym: 'X', placedIdx: idx });
         setFeedback('掌握精髓了！最舊棋子退場，剩下兩顆與新棋連成斜線！', 'ok');
         els.btnNext.textContent = '下一步：重力旋轉 →';
         els.btnNext.disabled = false;
         return;
       }
 
-      // 第 5 階段：實戰落子
       if (stage === 4 && !matchOver && turn === 'X') {
         executeMatchMove('X', idx);
       }
@@ -443,12 +439,12 @@
 
       const result = checkWinner(queues, sym);
       if (result) {
-        finishMatch(result, { placedIdx: idx, vanishingIdx: sym === 'X' ? vanished : null });
+        finishMatch(result, { placedIdx: idx, vanishingIdx: vanished, vanishingSym: sym });
         return;
       }
 
       turn = sym === 'X' ? 'O' : 'X';
-      renderBoard({ placedIdx: idx, vanishingIdx: sym === 'X' ? vanished : null });
+      renderBoard({ placedIdx: idx, vanishingIdx: vanished, vanishingSym: sym });
       updateLiveBar();
       if (turn === 'O') scheduleAI();
     }
@@ -474,7 +470,6 @@
       }
     }
 
-    /* 簡單 AI：讓新手體驗真實互動，同時留出好玩的破綻 */
     function scheduleAI() {
       clearTimers();
       aiTimer = setTimeout(() => {
@@ -484,7 +479,6 @@
         for (let i = 0; i < 9; i++) if (!occupied.has(i)) empties.push(i);
         if (!empties.length) return;
 
-        // 1. 偶爾（35%）直接收掉必勝落點
         for (const c of empties) {
           const sim = queues.O.length >= 3 ? [...queues.O.slice(1), c] : [...queues.O, c];
           if (findWinLine(sim) && Math.random() < 0.35) {
@@ -493,7 +487,6 @@
           }
         }
 
-        // 2. 偶爾（45%）防守玩家的真二連線
         const xActive = queues.X.length >= 3 ? queues.X.slice(1) : queues.X;
         for (const c of empties) {
           if (findWinLine([...xActive, c]) && Math.random() < 0.45) {
@@ -502,7 +495,6 @@
           }
         }
 
-        // 3. 偶爾（18%）使用安全旋轉增加趣味
         if (queues.O.length >= 2 && cooldown.O === 0 && Math.random() < 0.18) {
           const dir = Math.random() < 0.5 ? 'cw' : 'ccw';
           const sim = applyRotateGravity(queues, dir).queues;
@@ -513,7 +505,6 @@
           }
         }
 
-        // 4. 隨機挑一格落子
         const pick = empties[Math.floor(Math.random() * empties.length)];
         executeMatchMove('O', pick);
       }, 480);
@@ -564,7 +555,6 @@
         else close(true);
       });
 
-      // 所有重新觀看入口
       ['btn-lobby-tutorial', 'btn-dock-tutorial', 'btn-replay-tutorial'].forEach((id) => {
         document.getElementById(id)?.addEventListener('click', () => {
           SFX.place();
@@ -572,7 +562,6 @@
         });
       });
 
-      // 新玩家首次進站：避開好友連結與歡迎視窗，大廳空閒時自動引導一次
       if (!isDone()) {
         const tryAutoOpen = () => {
           if (!isDone() && isLobbyIdle()) open(0);
