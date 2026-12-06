@@ -2046,3 +2046,544 @@ html[data-mode="dark"] .cell.vanish-warn.warn-o {
 .lobby-top-group .ann-banner {
   margin: 0;
 }
+/* =================================================================
+   首頁資訊架構重整（三層級視覺權重 + 統一遊戲產品風格）
+   ================================================================= */
+.lobby-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: auto 0;
+  padding: 10px 0 6px;
+}
+.hero-emblem {
+  display: inline-flex;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  margin-bottom: 16px;
+}
+[data-mode="dark"] .hero-emblem {
+  background: rgba(18, 24, 38, 0.85);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+.emblem-cell {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.55rem;
+  font-weight: 900;
+  background: var(--surface-muted);
+}
+.emblem-x { color: var(--color-x, #2563eb); }
+.emblem-o { color: var(--color-o, #f43f5e); }
+
+.hero-eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+}
+.hero-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 7vw, 2.35rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  line-height: 1.15;
+}
+.hero-tagline {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+/* Tier 2：唯一主入口 CTA */
+.lobby-primary {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.play-cta {
+  width: 100%;
+  height: 60px;
+  border: none;
+  border-radius: 20px;
+  background: var(--text-main);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.12rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+}
+[data-mode="dark"] .play-cta {
+  background: #ffffff;
+  color: #0b1020;
+  box-shadow: 0 12px 34px rgba(56, 189, 248, 0.22);
+}
+.play-cta:hover { transform: translateY(-2px); }
+.play-cta:active { transform: scale(0.98); }
+.play-cta-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.play-cta-icon svg { width: 20px; height: 20px; }
+
+.tut-quick-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.tut-quick-link:hover {
+  color: var(--text-main);
+  background: var(--surface-muted);
+}
+.tut-quick-link.is-done { display: none; }
+.tut-quick-link svg { width: 14px; height: 14px; }
+.tut-link-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-x, #38bdf8);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+/* Tier 3：次要功能底部工具列 */
+.lobby-dock {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 6px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  flex-shrink: 0;
+}
+[data-mode="dark"] .lobby-dock {
+  background: rgba(18, 24, 38, 0.65);
+}
+.dock-item {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.dock-item:hover {
+  color: var(--text-main);
+  background: var(--surface-muted);
+}
+.dock-item svg { width: 17px; height: 17px; }
+.dock-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--border);
+}
+
+/* =================================================================
+   選擇對戰模式面板（點擊「開始遊戲」展開）
+   ================================================================= */
+.play-sheet { padding: 18px; }
+.play-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.play-sheet-title {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--text-main);
+}
+.play-sheet-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.play-mode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mode-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.mode-option:hover { border-color: var(--color-x); transform: translateY(-1px); }
+.mode-option:active { transform: scale(0.985); }
+
+.mode-option-primary {
+  background: var(--text-main);
+  color: #ffffff;
+  border-color: transparent;
+}
+[data-mode="dark"] .mode-option-primary {
+  background: #ffffff;
+  color: #0b1020;
+}
+.mode-opt-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(148, 163, 184, 0.16);
+  flex-shrink: 0;
+}
+.mode-option-primary .mode-opt-ico {
+  background: rgba(56, 189, 248, 0.18);
+  color: #0284c7;
+}
+.mode-opt-ico svg { width: 20px; height: 20px; }
+.mode-opt-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mode-opt-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.mode-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  background: rgba(56, 189, 248, 0.22);
+  color: #0284c7;
+}
+.mode-opt-sub {
+  font-size: 0.74rem;
+  opacity: 0.72;
+}
+.mode-opt-arrow {
+  width: 18px;
+  height: 18px;
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+/* =================================================================
+   5 階段互動式新手教學視窗
+   ================================================================= */
+.tut-box {
+  max-width: 390px;
+  padding: 18px;
+}
+.tut-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.tut-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tut-step-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--color-x, #2563eb);
+}
+.tut-dots {
+  display: flex;
+  gap: 5px;
+}
+.tut-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+.tut-dot.done { background: #10b981; }
+.tut-dot.active { width: 20px; background: var(--color-x, #2563eb); }
+
+.tut-skip-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.tut-skip-btn:hover { color: var(--text-main); background: var(--surface-muted); }
+
+.tut-title {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--text-main);
+}
+.tut-desc {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.tut-stage-board {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.tut-live-bar {
+  display: none;
+  width: 100%;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.tut-live-bar.show { display: block; }
+
+.tut-board-frame {
+  width: 100%;
+  max-width: 248px;
+  aspect-ratio: 1;
+  padding: 8px;
+  border-radius: 20px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+.tut-board {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tut-board.spin-cw  { transform: rotate(90deg) scale(0.94); }
+.tut-board.spin-ccw { transform: rotate(-90deg) scale(0.94); }
+
+.tut-cell {
+  position: relative;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+[data-mode="dark"] .tut-cell { background: rgba(15, 23, 42, 0.72); }
+.tut-cell:disabled { cursor: default; }
+.tut-cell:not(:disabled):hover { border-color: var(--color-x); transform: scale(0.97); }
+
+.tut-mark {
+  font-size: 1.85rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.tut-cell.has-x .tut-mark { color: var(--color-x, #2563eb); }
+.tut-cell.has-o .tut-mark { color: var(--color-o, #f43f5e); }
+
+.tut-cell.is-target {
+  border: 2px solid var(--color-x, #38bdf8);
+  background: rgba(56, 189, 248, 0.14);
+  animation: tutPulse 1.25s infinite;
+}
+.tut-cell.is-oldest {
+  border: 2px dashed rgba(245, 158, 11, 0.85);
+}
+.tut-cell.is-oldest .tut-mark { opacity: 0.48; }
+.tut-old-badge {
+  position: absolute;
+  bottom: 3px;
+  font-size: 0.56rem;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.18);
+  color: #f59e0b;
+}
+.tut-cell.is-win {
+  border-color: #10b981 !important;
+  background: rgba(16, 185, 129, 0.18) !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+}
+
+.anim-pop    { animation: tutPop 0.22s ease; }
+.anim-drop   { animation: tutDrop 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.anim-vanish { animation: tutVanish 0.32s ease forwards; color: var(--color-x, #2563eb); }
+
+@keyframes tutPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
+  50%      { box-shadow: 0 0 0 6px rgba(56, 189, 248, 0); }
+}
+@keyframes tutPop {
+  from { transform: scale(0.45); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+@keyframes tutDrop {
+  from { transform: translateY(-28px); opacity: 0.6; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+@keyframes tutVanish {
+  from { transform: scale(1); opacity: 0.7; }
+  to   { transform: scale(0.2); opacity: 0; }
+}
+
+.tut-rot-bar {
+  display: none;
+  width: 100%;
+  max-width: 248px;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.tut-rot-bar.show { display: grid; }
+.tut-rot-btn {
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text-main);
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.tut-rot-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+.tut-rot-btn.is-target {
+  border: 2px solid var(--color-x, #38bdf8);
+  background: rgba(56, 189, 248, 0.16);
+  animation: tutPulse 1.25s infinite;
+}
+
+/* 第 4 階段規則精簡圖卡 */
+.tut-rules-cards {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+.tut-rules-cards.show { display: flex; }
+.tut-rule-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+.tut-rule-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(148, 163, 184, 0.14);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.tut-rule-name {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+.tut-rule-text {
+  font-size: 0.76rem;
+  line-height: 1.48;
+  color: var(--text-muted);
+}
+
+.tut-feedback {
+  display: none;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.tut-feedback.show { display: block; }
+.tut-feedback.ok { background: rgba(16, 185, 129, 0.14); color: #10b981; }
+.tut-feedback.warn { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+
+.tut-footer {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.tut-btn-ghost {
+  background: var(--surface-muted);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+}
+.tut-btn-next { flex: 1; }
+.tut-btn-next:disabled { opacity: 0.45; cursor: not-allowed; }
