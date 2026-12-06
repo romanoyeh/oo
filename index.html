@@ -20,7 +20,7 @@
   <link rel="icon" type="image/png" href="./icon.png" />
   <link rel="apple-touch-icon" id="apple-touch-icon-link" href="./icon.png" />
   <title>消失圈圈叉叉 | Infinite Tic-Tac-Toe</title>
-  <link rel="stylesheet" href="./style.css?v=7" />
+  <link rel="stylesheet" href="./style.css?v=8" />
 </head>
 <body data-theme="midnight">
   <!-- 全站共用高對比漸層定義（棋子、頭像框與連線動畫共用） -->
@@ -94,11 +94,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
         </button>
         <button class="icon-btn" id="btn-share-game" type="button" title="分享遊戲" aria-label="分享遊戲">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
-  </svg>
-</button>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+        </button>
         <button class="icon-btn" id="btn-theme-mode" title="切換淺/深色" aria-label="切換淺深色">
           <span id="icon-theme-mode"></span>
         </button>
@@ -112,93 +112,84 @@
     </header>
 
     <!-- =====================================
-         1. 大廳畫面
+         1. 大廳畫面（三層級資訊架構）
          ===================================== -->
     <main id="screen-lobby" class="screen active">
+      <!-- 頂部：個人檔案＋置頂公告（低視覺權重） -->
       <div class="lobby-top-group">
-      <button class="profile-pill" id="profile-bar" type="button">
-        <div class="profile-left">
-          <div class="avatar-frame frame-none" id="hud-avatar-wrap">
-            <div class="avatar-inner" id="hud-avatar">P</div>
-          </div>
-          <div class="profile-meta">
-            <div class="profile-name-row">
-              <span id="hud-name">訪客玩家</span>
-              <span class="cloud-tag" id="hud-cloud-badge">本地</span>
+        <button class="profile-pill" id="profile-bar" type="button">
+          <div class="profile-left">
+            <div class="avatar-frame frame-none" id="hud-avatar-wrap">
+              <div class="avatar-inner" id="hud-avatar">P</div>
             </div>
-            <div class="profile-sub">
-              <span class="rank-text" id="hud-rank">白銀</span>
-              <span class="sep">·</span>
-              <span id="hud-elo">ELO 1000</span>
+            <div class="profile-meta">
+              <div class="profile-name-row">
+                <span id="hud-name">訪客玩家</span>
+                <span class="cloud-tag" id="hud-cloud-badge">本地</span>
+              </div>
+              <div class="profile-sub">
+                <span class="rank-text" id="hud-rank">白銀</span>
+                <span class="sep">·</span>
+                <span id="hud-elo">ELO 1000</span>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="profile-right">
-          <span class="streak-chip" id="hud-streak"></span>
-          <svg class="chevron-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-        </div>
-      </button>
-      <button class="ann-banner" id="ann-banner" type="button" aria-label="查看最新公告">
-  <span class="ann-tag" id="ann-banner-tag">公告</span>
-  <span class="ann-banner-title" id="ann-banner-title"></span>
-  <span class="ann-unread-dot" id="ann-unread-dot"></span>
-  <svg class="ann-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-</button>
-    </div>
+          <div class="profile-right">
+            <span class="streak-chip" id="hud-streak"></span>
+            <svg class="chevron-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        </button>
 
-      <section class="hero-stage">
-        <button class="hero-preview" id="hero-preview" type="button" title="點擊更換外觀與特效" aria-label="更換外觀與特效">
+        <button class="ann-banner" id="ann-banner" type="button" aria-label="查看最新公告">
+          <span class="ann-tag" id="ann-banner-tag">公告</span>
+          <span class="ann-banner-title" id="ann-banner-title"></span>
+          <span class="ann-unread-dot" id="ann-unread-dot"></span>
+          <svg class="ann-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <!-- 中央：精簡主視覺（即時呈現已裝備棋子造型） -->
+      <section class="lobby-hero">
+        <button class="hero-preview" id="hero-preview" type="button" title="點擊更換外觀與特效" aria-label="更換外觀與特效" style="margin-bottom:14px">
           <span class="preview-tile" id="preview-x"></span>
           <span class="preview-tile" id="preview-o"></span>
         </button>
-
-        <div class="hero-lockup">
-          <div class="hero-en">INFINITE <span>TIC-TAC-TOE</span></div>
-          <h1 class="hero-zh">消失圈圈叉叉</h1>
-        </div>
-
-        <div class="hero-pills">
-          <span class="spec-pill"><i class="dot-x"></i>最多三子</span>
-          <span class="spec-pill"><i class="dot-o"></i>下四消一</span>
-          <span class="spec-pill"><i class="dot-n"></i>重力旋轉</span>
-        </div>
+        <p class="hero-eyebrow">INFINITE TIC-TAC-TOE</p>
+        <h1 class="hero-title">消失圈圈叉叉</h1>
+        <p class="hero-tagline">三子循環 · 重力翻盤</p>
       </section>
 
-      <section class="action-zone">
-        <button class="cta-primary" id="btn-quick-match" type="button">
-          <div class="cta-main">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <div>
-              <div class="cta-title">快速排位對戰</div>
-              <div class="cta-sub">6 秒快棋 · 雲端極速秒配 · 衝擊 ELO 榜單</div>
-            </div>
-          </div>
-          <svg class="cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <!-- 主入口：全頁最高視覺權重 CTA -->
+      <section class="lobby-primary">
+        <button class="play-cta" id="btn-lobby-play" type="button">
+          <span class="play-cta-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>
+          </span>
+          <span class="play-cta-text">開始遊戲</span>
         </button>
 
-        <div class="sub-actions">
-          <button class="cta-card" id="btn-mode-friend" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <div class="cta-card-title">好友連線</div>
-            <div class="cta-card-sub">4G/5G 穩連 · 重力盲棋</div>
-          </button>
-
-          <button class="cta-card" id="btn-mode-offline" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M12 18v3"/></svg>
-            <div class="cta-card-title">單機 / AI</div>
-            <div class="cta-card-sub">同機雙人 · 重力演算法</div>
-          </button>
-        </div>
+        <button class="tut-quick-link" id="btn-lobby-tutorial" type="button">
+          <span class="tut-link-dot"></span>
+          <span>第一次玩？1 分鐘互動教學</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       </section>
 
-      <nav class="bottom-dock">
-        <button class="dock-btn" id="btn-style" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-          <span>外觀與特效</span>
+      <!-- 底部：次要功能統一導覽列 -->
+      <nav class="lobby-dock" aria-label="次要功能">
+        <button class="dock-item" id="btn-style" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>外觀</span>
         </button>
-        <button class="dock-btn" id="btn-leaderboard" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4M6 5h12v5a6 6 0 0 1-12 0V5zM12 16v4M8 20h8"/></svg>
-          <span>全球排行榜</span>
+        <span class="dock-sep" aria-hidden="true"></span>
+        <button class="dock-item" id="btn-leaderboard" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          <span>排行榜</span>
+        </button>
+        <span class="dock-sep" aria-hidden="true"></span>
+        <button class="dock-item" id="btn-dock-tutorial" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          <span>教學</span>
         </button>
       </nav>
     </main>
@@ -322,6 +313,121 @@
         </div>
       </div>
     </main>
+  </div>
+
+  <!-- =====================================
+       彈窗：選擇對戰模式（點擊首頁「開始遊戲」展開）
+       ===================================== -->
+  <div class="modal-backdrop" id="modal-play-modes">
+    <div class="modal-box play-sheet">
+      <div class="play-sheet-head">
+        <div class="play-sheet-title">選擇模式</div>
+        <button class="play-sheet-close" id="btn-close-play-modes" type="button" aria-label="關閉">✕</button>
+      </div>
+
+      <div class="play-mode-list">
+        <button class="mode-option mode-option-primary" id="btn-quick-match" type="button">
+          <span class="mode-opt-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          <span class="mode-opt-body">
+            <span class="mode-opt-title">快速排位 <span class="mode-badge">熱門</span></span>
+            <span class="mode-opt-sub">6 秒快棋 · 雲端秒配衝 ELO</span>
+          </span>
+          <svg class="mode-opt-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <button class="mode-option" id="btn-mode-friend" type="button">
+          <span class="mode-opt-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <span class="mode-opt-body">
+            <span class="mode-opt-title">好友連線</span>
+            <span class="mode-opt-sub">房號邀請 · 自訂重力與盲棋</span>
+          </span>
+          <svg class="mode-opt-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <button class="mode-option" id="btn-mode-offline" type="button">
+          <span class="mode-opt-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M12 18v3"/></svg>
+          </span>
+          <span class="mode-opt-body">
+            <span class="mode-opt-title">單機 / AI</span>
+            <span class="mode-opt-sub">同機雙人或挑戰演算法</span>
+          </span>
+          <svg class="mode-opt-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================
+       彈窗：5 階段互動式新手教學（完全隔離於正式對戰）
+       ===================================== -->
+  <div class="modal-backdrop" id="modal-tutorial">
+    <div class="modal-box tut-box">
+      <div class="tut-top">
+        <div class="tut-progress-wrap">
+          <span class="tut-step-pill" id="tut-step-pill">步驟 1 / 5</span>
+          <div class="tut-dots" id="tut-dots" aria-hidden="true">
+            <span class="tut-dot active"></span>
+            <span class="tut-dot"></span>
+            <span class="tut-dot"></span>
+            <span class="tut-dot"></span>
+            <span class="tut-dot"></span>
+          </div>
+        </div>
+        <button class="tut-skip-btn" id="btn-tut-skip" type="button">跳過</button>
+      </div>
+
+      <h2 class="tut-title" id="tut-title">基本落子</h2>
+      <p class="tut-desc" id="tut-desc"></p>
+
+      <!-- 互動棋盤區（第 1、2、3、5 階段） -->
+      <div class="tut-stage-board" id="tut-stage-board">
+        <div class="tut-live-bar" id="tut-live-bar"></div>
+        <div class="tut-board-frame">
+          <div class="tut-board" id="tut-board"></div>
+        </div>
+        <div class="tut-rot-bar" id="tut-rot-bar">
+          <button class="tut-rot-btn" id="btn-tut-ccw" type="button">↺ 左轉</button>
+          <button class="tut-rot-btn" id="btn-tut-cw" type="button">↻ 右轉</button>
+        </div>
+      </div>
+
+      <!-- 特殊規則精簡圖卡區（第 4 階段） -->
+      <div class="tut-rules-cards" id="tut-rules-cards">
+        <div class="tut-rule-card">
+          <div class="tut-rule-ico">⏳</div>
+          <div>
+            <div class="tut-rule-name">旋轉冷卻 1 回合</div>
+            <div class="tut-rule-text">落子滿 2 顆解鎖旋轉；旋轉不會消掉舊棋，但下回合無法連續旋轉。</div>
+          </div>
+        </div>
+        <div class="tut-rule-card">
+          <div class="tut-rule-ico">⚡</div>
+          <div>
+            <div class="tut-rule-name">同時連線：發動者獲勝</div>
+            <div class="tut-rule-text">若旋轉後雙方同時連成一線，按下旋轉的一方直接判勝。</div>
+          </div>
+        </div>
+        <div class="tut-rule-card">
+          <div class="tut-rule-ico">🔥</div>
+          <div>
+            <div class="tut-rule-name">進階模式</div>
+            <div class="tut-rule-text">排位採 <strong>6 秒快棋</strong>；好友房另可開啟<strong>重力盲棋</strong>等變化規則。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tut-feedback" id="tut-feedback"></div>
+
+      <div class="tut-footer">
+        <button class="btn btn-sm tut-btn-ghost" id="btn-tut-reset" type="button">重來本關</button>
+        <button class="btn btn-primary tut-btn-next" id="btn-tut-next" type="button">下一步</button>
+      </div>
+    </div>
   </div>
 
   <!-- =====================================
@@ -465,7 +571,10 @@
           <li><strong>快棋與盲棋：</strong>「6 秒快棋」超時判負；「記憶盲棋」落子 1.1 秒後隱形且不顯示消散提示，終局全盤現形。</li>
         </ul>
       </div>
-      <button class="btn btn-primary full" id="btn-close-rules">開始遊玩</button>
+      <div class="stack-8">
+        <button class="btn full" id="btn-replay-tutorial" type="button">重看互動式新手教學</button>
+        <button class="btn btn-primary full" id="btn-close-rules" type="button">開始遊玩</button>
+      </div>
     </div>
   </div>
 
@@ -612,7 +721,9 @@
        彈窗：PWA 加入主畫面教學
        ===================================== -->
   <div class="modal-backdrop" id="modal-pwa">
-   <div class="modal-body">
+    <div class="modal-box">
+      <div class="modal-title">加入主畫面</div>
+      <div class="modal-body">
         <ul id="pwa-modal-hint">
           <li><strong>iPhone (Safari)：</strong>點下方工具列的<strong>「分享」</strong>圖示，往下滑選<strong>「加入主畫面」</strong>即可像 App 一樣全螢幕開啟。</li>
           <li><strong>Android (Chrome)：</strong>點瀏覽器右上角<strong>「⋮」</strong>選單，選擇<strong>「安裝應用程式」</strong>或<strong>「加到主畫面」</strong>。</li>
@@ -621,7 +732,8 @@
       <button class="btn btn-primary full" id="btn-close-pwa">知道了</button>
     </div>
   </div>
-<!-- =====================================
+
+  <!-- =====================================
        彈窗：新玩家首次登入推薦（可選訪客）
        ===================================== -->
   <div class="modal-backdrop" id="modal-welcome">
@@ -640,8 +752,10 @@
       </div>
     </div>
   </div>
-  <script type="module" src="./app.js?v=7"></script>
-  <!-- 彈窗：全站公告內容 -->
+
+  <!-- =====================================
+       彈窗：全站公告內容
+       ===================================== -->
   <div class="modal-backdrop" id="modal-announcement">
     <div class="modal-box">
       <div class="ann-modal-head">
@@ -653,5 +767,8 @@
       <button class="btn btn-primary full mt-14" id="btn-close-ann" type="button">我知道了</button>
     </div>
   </div>
+
+  <script type="module" src="./app.js?v=7"></script>
+  <script defer src="./tutorial.js?v=1"></script>
 </body>
 </html>
