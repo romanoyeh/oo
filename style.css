@@ -2672,3 +2672,11 @@ html[data-mode="dark"] .cell.vanish-warn.warn-o {
   line-height: 1.1;
   pointer-events: none;
 }
+/* 修正教學棋盤旋轉後倒轉回正（僅在旋轉時播放過渡，歸位瞬間切換） */
+.tut-board {
+  transition: none !important;
+}
+.tut-board.spin-cw,
+.tut-board.spin-ccw {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
